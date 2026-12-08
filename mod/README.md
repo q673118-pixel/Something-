@@ -1,20 +1,36 @@
 # Something — Tarantula Prototype
 
-Native Rust `.hmod` for Starling 0.9.0 / Minecraft 26.3.
+Native Rust .hmod for Starling 0.9.0 / Minecraft Java 26.3.
 
-## Current prototype contents
+## Included in this prototype
 
-- Custom `something:tarantula_whistle` item with a generated pixel-art texture.
-- Right-click opens a cursor-driven radial command screen with ten placeholder slots and an AI status panel.
-- `/summon something:tarantula` creates a content-defined living type based on the vanilla cat class. It uses a custom renderer and a native exploratory movement goal.
-- The rendered body is a first-pass procedural low-poly model. The entity's underlying collision dimensions still come from its vanilla template and are not yet the final tarantula dimensions.
+- Custom item ID: something:tarantula_whistle.
+- Right-clicking the whistle is intended to open a cursor-controlled radial menu with ten placeholder entries and an information panel.
+- F8 is an additional menu-opening shortcut for testing.
+- Custom entity ID: something:tarantula. Summon it with:
+  /summon something:tarantula
+- Give the item with:
+  /give @p something:tarantula_whistle
+- The renderer draws a first-pass procedural low-poly tarantula silhouette from cuboids.
+- A native exploratory movement goal is attached to the living type.
 
-The ten menu entries are UI placeholders only. They do not issue commands yet.
+## Known prototype limits
+
+Starling 0.9.0's documented data-defined living types copy a limited set of vanilla mob classes. A spider class is not in the documented template list, so this prototype temporarily uses the cat class as its underlying living type. Its inherited cat behavior and collision dimensions remain. The visible model is a tarantula, but this is not yet a fully independent spider entity.
+
+The model is not yet the final segmented rig. Its leg motion is only a small visual swing; it does not yet fold around nearby blocks. The 1×1 opening requirement has not been tested or implemented as collision-aware leg adaptation.
+
+The ten menu entries are selectable UI placeholders. They do not issue commands yet. The status panel currently displays prototype labels, not live biological telemetry.
 
 ## Build and install
 
-GitHub Actions packages this folder as a flat `.hmod` archive and uploads it as a workflow artifact. It also checks formatting and validates the JSON and archive structure.
+GitHub Actions generates the whistle texture, validates JSON and package pins, and packages this folder as a flat .hmod archive. The workflow artifact is named something-native-hmod.
 
-Open the resulting `.hmod` with Starling 0.9.0, enable the mod, then use **Options → Mods → Compile**. Native compilation is performed by Starling for the exact installed game build; GitHub Actions does not produce the phone's compiled native library.
+1. Open the repository's Actions tab and select the latest successful "Something native mod" run.
+2. Download its something-native-hmod artifact ZIP and extract the .hmod file.
+3. Open the .hmod with Starling 0.9.0 and enable the mod.
+4. In Options → Mods, run Compile. Starling compiles the native Rust source for the exact installed game build.
+
+GitHub Actions validates and packages the source; it does not compile the target native game library. Rust API compatibility is not yet confirmed until the Starling Compile step succeeds on the target client.
 
 Native code runs with the game's permissions. Install only builds you trust.
