@@ -1,4 +1,6 @@
 {
   "item.something.tarantula_whistle": "Свисток тарантула",
+  "item.something.tarantula_spawn_egg": "Яйцо призыва тарантула",
+  "entity.something.tarantula": "Тарантул",
   "itemGroup.something.something": "Something"
 }
