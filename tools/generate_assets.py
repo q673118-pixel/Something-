@@ -13,9 +13,9 @@ def png_chunk(kind: bytes, data: bytes) -> bytes:
 
 
 def write_png(path: Path, width: int, height: int, pixels: list[list[tuple[int, int, int, int]]]) -> None:
-    raw = b"".join(b"\\x00" + bytes(channel for pixel in row for channel in pixel) for row in pixels)
+    raw = b"".join(b"\x00" + bytes(channel for pixel in row for channel in pixel) for row in pixels)
     header = struct.pack(">2I5B", width, height, 8, 6, 0, 0, 0)
-    payload = b"\\x89PNG\\r\\n\\x1a\\n"
+    payload = b"\x89PNG\r\n\x1a\n"
     payload += png_chunk(b"IHDR", header)
     payload += png_chunk(b"IDAT", zlib.compress(raw, 9))
     payload += png_chunk(b"IEND", b"")
@@ -24,14 +24,14 @@ def write_png(path: Path, width: int, height: int, pixels: list[list[tuple[int, 
 
 
 def make_whistle() -> None:
-    w = h = 32
+    width = height = 32
     transparent = (0, 0, 0, 0)
-    px = [[transparent for _ in range(w)] for _ in range(h)]
+    pixels = [[transparent for _ in range(width)] for _ in range(height)]
 
     def rect(x0: int, y0: int, x1: int, y1: int, color: tuple[int, int, int, int]) -> None:
-        for y in range(max(0, y0), min(h, y1)):
-            for x in range(max(0, x0), min(w, x1)):
-                px[y][x] = color
+        for y in range(max(0, y0), min(height, y1)):
+            for x in range(max(0, x0), min(width, x1)):
+                pixels[y][x] = color
 
     outline = (42, 30, 27, 255)
     gold = (210, 164, 72, 255)
@@ -61,7 +61,8 @@ def make_whistle() -> None:
         rect(12, y, 15, y + 1, outline)
         rect(18, y, 21, y + 1, outline)
     rect(15, 20, 17, 21, light)
-    write_png(ROOT / "tarantula_whistle.png", w, h, px)
+
+    write_png(ROOT / "tarantula_whistle.png", width, height, pixels)
 
 
 if __name__ == "__main__":
