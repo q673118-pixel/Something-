@@ -19,8 +19,10 @@ def require(condition: bool, message: str) -> None:
 def main() -> None:
     manifest_path = MOD / "horizon-mod.toml"
     cargo_path = MOD / "Cargo.toml"
+    source_path = MOD / "src" / "lib.rs"
     require(manifest_path.is_file(), "missing horizon-mod.toml")
     require(cargo_path.is_file(), "missing Cargo.toml")
+    require(source_path.is_file(), "missing src/lib.rs")
     manifest = tomllib.loads(manifest_path.read_text(encoding="utf-8"))
     cargo = tomllib.loads(cargo_path.read_text(encoding="utf-8"))
 
@@ -29,11 +31,17 @@ def main() -> None:
     require(manifest.get("capabilities") == ["registries"], "expected registries capability")
     native = manifest.get("native", {})
     require(native.get("game") == "26.3", "native game pin must be 26.3")
-    require(len(native.get("horizon", "")) == 40, "Horizon pin must be a 40-character commit")
-    require(native.get("horizon") == "ff303502a4f7982551a0e0d3622d9268efe9e829", "Horizon pin does not match the Starling 0.9.0 release commit")\n    require(native.get("mixins") == "5a64af938ec86b00d53d16a408aabc0038fb3e57", "mixins pin does not match Starling 0.9.0")
+    require(native.get("horizon") == "ff303502a4f7982551a0e0d3622d9268efe9e829",
+            "Horizon pin does not match the Starling 0.9.0 release commit")
+    require(native.get("mixins") == "5a64af938ec86b00d53d16a408aabc0038fb3e57",
+            "mixins pin does not match Starling 0.9.0")
     require(cargo.get("package", {}).get("edition") == "2024", "Rust edition must be 2024")
     require("horizon-mod-api" in cargo.get("dependencies", {}), "missing horizon-mod-api dependency")
-    require((MOD / "src" / "lib.rs").is_file(), "missing src/lib.rs")
+
+    source = source_path.read_text(encoding="utf-8")
+    for marker in ("#[mod_api::horizon_mod]", "impl ItemPart", "impl EntityPart",
+                   "impl EntityRenderer", "impl Goal"):
+        require(marker in source, f"Rust source is missing expected implementation: {marker}")
 
     json_files = sorted((MOD / "data").rglob("*.json")) + sorted((MOD / "assets").rglob("*.json"))
     for path in json_files:
@@ -46,7 +54,8 @@ def main() -> None:
     for folder in ("src", "assets", "data"):
         files.extend(p for p in (MOD / folder).rglob("*") if p.is_file())
     files.extend([manifest_path, cargo_path, MOD / "README.md"])
-    require(any(p.name == "tarantula_whistle.png" for p in files), "generated whistle texture is missing")
+    require(any(p.name == "tarantula_whistle.png" for p in files),
+            "generated whistle texture is missing")
 
     DIST.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(OUTPUT, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
@@ -63,6 +72,7 @@ def main() -> None:
 
     print(f"Created {OUTPUT.relative_to(ROOT)} ({OUTPUT.stat().st_size} bytes)")
     print(f"Included {len(files)} source/resource files; ZIP integrity: OK")
+    print("Note: this validates package structure, not native Rust compilation.")
 
 
 if __name__ == "__main__":
