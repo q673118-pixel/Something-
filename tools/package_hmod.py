@@ -30,7 +30,7 @@ def main() -> None:
     native = manifest.get("native", {})
     require(native.get("game") == "26.3", "native game pin must be 26.3")
     require(len(native.get("horizon", "")) == 40, "Horizon pin must be a 40-character commit")
-    require(len(native.get("mixins", "")) == 40, "mixins pin must be a 40-character commit")
+    require(native.get("horizon") == "ff303502a4f7982551a0e0d3622d9268efe9e829", "Horizon pin does not match the Starling 0.9.0 release commit")\n    require(native.get("mixins") == "5a64af938ec86b00d53d16a408aabc0038fb3e57", "mixins pin does not match Starling 0.9.0")
     require(cargo.get("package", {}).get("edition") == "2024", "Rust edition must be 2024")
     require("horizon-mod-api" in cargo.get("dependencies", {}), "missing horizon-mod-api dependency")
     require((MOD / "src" / "lib.rs").is_file(), "missing src/lib.rs")
