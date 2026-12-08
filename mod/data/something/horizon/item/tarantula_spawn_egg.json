@@ -1,0 +1,10 @@
+{
+  "template": "minecraft:spider_spawn_egg",
+  "max_stack_size": 16,
+  "rarity": "uncommon",
+  "components": {
+    "minecraft:entity_data": {
+      "id": "something:tarantula"
+    }
+  }
+}
