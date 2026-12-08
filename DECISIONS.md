@@ -9,9 +9,9 @@ This file is the source of truth for decisions explicitly agreed for Something. 
 | Project name | Something |
 | Target client | Starling 0.9.0 |
 | Minecraft target | Java 26.3; exact compatibility still to be verified |
-| Mod implementation | Native Rust using the Horizon Mod API; exact SDK pin must be verified against Starling 0.9.0 |
+| Mod implementation | Native Rust using the Horizon Mod API, packaged as `.hmod` |
 | Mod package | Native `.hmod` package |
-| Build automation | GitHub Actions should build and test automatically on repository updates; manual workflow dispatch may also be retained for on-demand builds |
+| Build automation | GitHub Actions validates resources and packages `.hmod` on every push/PR; manual workflow dispatch is also enabled. Starling performs the target-native compile on device/service |\n| Native build pins | Starling v0.9.0 game build `ff303502a4f7982551a0e0d3622d9268efe9e829`; Horizon Mixins revision `5a64af938ec86b00d53d16a408aabc0038fb3e57` |
 | Main creature | *Grammostola pulchripes* (Chaco golden knee tarantula) |
 | Initial scope | Test prototype: model, rig, animation, movement, collision |
 | First spatial test | Attempt to pass through a 1×1-block opening |
