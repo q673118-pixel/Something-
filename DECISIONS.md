@@ -1,0 +1,34 @@
+# Project decisions
+
+This file is the source of truth for decisions explicitly agreed for Something. Proposals and unverified assumptions must be labeled as such.
+
+## Confirmed
+
+| Topic | Decision |
+|---|---|
+| Project name | Something |
+| Target client | Starling 0.9.0 |
+| Minecraft target | Java 26.3; exact compatibility still to be verified |
+| Main creature | *Grammostola pulchripes* (Chaco golden knee tarantula) |
+| Initial scope | Test prototype: model, rig, animation, movement, collision |
+| First spatial test | Attempt to pass through a 1×1-block opening |
+| Mod direction | Realistic creature behavior, with optional arachnophobia/accessibility settings |
+| Calm behavior concept | Natural, slow, exploratory; does not attack while calm |
+| Aggression concept | May become faster, pursue, and attack when aggressive |
+| Aggression triggers | Player within 2 blocks, or the spider receives damage |
+| Asset policy | Do not use the paid FeralMotion tarantula asset without an appropriate license; create an original model |
+
+## Not yet decided / must be verified
+
+- Exact Starling 0.9.0 build identifier and available mod API.
+- Supported package format and build toolchain.
+- Whether custom entities, rendering, collision, and AI can be implemented through that exact API.
+- Model scale and collision-box dimensions.
+- Whether legs must visually fold to pass the 1×1 opening, or whether the test concerns the body collision volume.
+- Rig topology, animation system, texture resolution, and performance budgets.
+- Aggression cooldown and calming duration.
+- Arachnophobia/accessibility options and their exact effects.
+
+## Change control
+
+When a confirmed decision changes, update this file and explain why in the commit message. Do not silently replace a confirmed requirement with an assumption.
