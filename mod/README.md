@@ -2,15 +2,20 @@
 
 Native Rust .hmod for Starling 0.9.0 / Minecraft Java 26.3.
 
-## Included in this prototype
+## Inventory items
 
-- Custom item ID: something:tarantula_whistle.
-- Right-clicking the whistle is intended to open a cursor-controlled radial menu with ten placeholder entries and an information panel.
-- F8 is an additional menu-opening shortcut for testing.
-- Custom entity ID: something:tarantula. Summon it with:
-  /summon something:tarantula
-- Give the item with:
-  /give @p something:tarantula_whistle
+The mod adds a dedicated **Something** creative tab with two custom items:
+
+- `something:tarantula_spawn_egg` — custom spawn egg based on the vanilla spider spawn egg. Its `minecraft:entity_data` component targets `something:tarantula`; its icon is a bespoke gold-and-brown egg with a tarantula emblem.
+- `something:tarantula_whistle` — the control item, with its own icon. Right-click is intended to open the cursor-controlled radial menu with ten placeholder entries and an information panel.
+
+The generated 32×32 pixel-art icons are created by `tools/generate_assets.py` during CI.
+
+## Prototype entity
+
+- Custom entity ID: `something:tarantula`.
+- Command fallback:
+  `/summon something:tarantula`
 - The renderer draws a first-pass procedural low-poly tarantula silhouette from cuboids.
 - A native exploratory movement goal is attached to the living type.
 
@@ -24,10 +29,10 @@ The ten menu entries are selectable UI placeholders. They do not issue commands 
 
 ## Build and install
 
-GitHub Actions generates the whistle texture, validates JSON and package pins, and packages this folder as a flat .hmod archive. The workflow artifact is named something-native-hmod.
+GitHub Actions generates all item textures, validates JSON and package pins, and packages this folder as a flat .hmod archive. The workflow artifact is named `something-native-hmod`.
 
 1. Open the repository's Actions tab and select the latest successful "Something native mod" run.
-2. Download its something-native-hmod artifact ZIP and extract the .hmod file.
+2. Download its `something-native-hmod` artifact ZIP and extract the .hmod file.
 3. Open the .hmod with Starling 0.9.0 and enable the mod.
 4. In Options → Mods, run Compile. Starling compiles the native Rust source for the exact installed game build.
 
