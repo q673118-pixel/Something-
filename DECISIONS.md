@@ -9,6 +9,9 @@ This file is the source of truth for decisions explicitly agreed for Something. 
 | Project name | Something |
 | Target client | Starling 0.9.0 |
 | Minecraft target | Java 26.3; exact compatibility still to be verified |
+| Mod implementation | Native Rust using the Horizon Mod API; exact SDK pin must be verified against Starling 0.9.0 |
+| Mod package | Native `.hmod` package |
+| Build automation | GitHub Actions should build and test automatically on repository updates; manual workflow dispatch may also be retained for on-demand builds |
 | Main creature | *Grammostola pulchripes* (Chaco golden knee tarantula) |
 | Initial scope | Test prototype: model, rig, animation, movement, collision |
 | First spatial test | Attempt to pass through a 1×1-block opening |
@@ -29,9 +32,9 @@ This file is the source of truth for decisions explicitly agreed for Something. 
 
 ## Not yet decided / must be verified
 
-- Exact Starling 0.9.0 build identifier and available mod API.
-- Supported package format and build toolchain.
-- Whether custom entities, rendering, collision, and AI can be implemented through that exact API.
+- Exact Starling 0.9.0 build identifier and exact Horizon SDK commit, including the pinned Rust toolchain and mod API contract.
+- Supported native package manifest fields and build toolchain for the selected Starling 0.9.0 build.
+- Whether custom entities, item registration/use, custom screens, rendering, collision, and AI are all available through that exact API.
 - Model scale and collision-box dimensions.
 - Passage-through behavior: the tarantula should realistically bend and reposition its legs to adapt to a 1×1-block opening; this is the selected prototype target.
 - Rig topology, animation system, texture resolution, and performance budgets.
