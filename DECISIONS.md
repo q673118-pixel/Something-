@@ -12,6 +12,7 @@ This file is the source of truth for decisions explicitly agreed for Something. 
 | Main creature | *Grammostola pulchripes* (Chaco golden knee tarantula) |
 | Initial scope | Test prototype: model, rig, animation, movement, collision |
 | First spatial test | Attempt to pass through a 1×1-block opening |
+| Locomotion prototype | Hybrid gait: coordinated leg groups during ordinary walking, with individual leg adaptation around obstacles |
 | Mod direction | Realistic creature behavior, with optional arachnophobia/accessibility settings |
 | Calm behavior concept | Natural, slow, exploratory; does not attack while calm |
 | Aggression concept | May become faster, pursue, and attack when aggressive |
