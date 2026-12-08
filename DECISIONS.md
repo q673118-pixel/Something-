@@ -1,6 +1,6 @@
 # Project decisions
 
-This file is the source of truth for decisions explicitly agreed for Something. Proposals and unverified assumptions must be labeled as such.
+This file is the source of truth for decisions explicitly agreed for Something. Proposals and unverified implementation compromises must be labeled as such.
 
 ## Confirmed
 
@@ -8,10 +8,11 @@ This file is the source of truth for decisions explicitly agreed for Something. 
 |---|---|
 | Project name | Something |
 | Target client | Starling 0.9.0 |
-| Minecraft target | Java 26.3; exact compatibility still to be verified |
-| Mod implementation | Native Rust using the Horizon Mod API, packaged as `.hmod` |
-| Mod package | Native `.hmod` package |
-| Build automation | GitHub Actions validates resources and packages `.hmod` on every push/PR; manual workflow dispatch is also enabled. Starling performs the target-native compile on device/service |\n| Native build pins | Starling v0.9.0 game build `ff303502a4f7982551a0e0d3622d9268efe9e829`; Horizon Mixins revision `5a64af938ec86b00d53d16a408aabc0038fb3e57` |
+| Minecraft target | Java 26.3 |
+| Mod implementation | Native Rust using the Horizon Mod API, packaged as .hmod |
+| Mod package | Native .hmod package |
+| Build automation | GitHub Actions validates resources and packages .hmod on every push/PR; manual workflow dispatch is also enabled. Starling performs the target-native compile on device/service |
+| Native build pins | Starling v0.9.0 game build ff303502a4f7982551a0e0d3622d9268efe9e829; Horizon Mixins revision 5a64af938ec86b00d53d16a408aabc0038fb3e57 |
 | Main creature | *Grammostola pulchripes* (Chaco golden knee tarantula) |
 | Initial scope | Test prototype: model, rig, animation, movement, collision |
 | First spatial test | Attempt to pass through a 1×1-block opening |
@@ -30,14 +31,20 @@ This file is the source of truth for decisions explicitly agreed for Something. 
 | Aggression triggers | Player within 2 blocks, or the spider receives damage |
 | Asset policy | Do not use the paid FeralMotion tarantula asset without an appropriate license; create an original model |
 
+## Current prototype implementation — not final design
+
+- Starling 0.9.0's data-defined living entity types copy a supported vanilla mob class. The documented templates include zombie, villager, wandering trader, and tameable types such as wolf, cat, and parrot; a spider class is not listed as a supported template.
+- The first prototype therefore uses a cat-based living type with a custom tarantula renderer and an added exploratory goal. The inherited cat class behavior and dimensions are still present. This is a temporary compatibility compromise, not the intended final tarantula entity.
+- The first renderer is procedural low-poly geometry made from cuboids. It is a visual prototype, not the final rig with collision-aware leg folding.
+- The radial menu has ten selectable placeholder entries. They do not execute commands yet.
+- GitHub Actions has successfully generated the whistle texture, validated the JSON and archive structure, and packaged the .hmod. It does not compile the native Rust code. That compatibility check must happen through Starling's Compile flow.
+
 ## Not yet decided / must be verified
 
-- Exact Starling 0.9.0 build identifier and exact Horizon SDK commit, including the pinned Rust toolchain and mod API contract.
-- Supported native package manifest fields and build toolchain for the selected Starling 0.9.0 build.
-- Whether custom entities, item registration/use, custom screens, rendering, collision, and AI are all available through that exact API.
-- Model scale and collision-box dimensions.
-- Passage-through behavior: the tarantula should realistically bend and reposition its legs to adapt to a 1×1-block opening; this is the selected prototype target.
-- Rig topology, animation system, texture resolution, and performance budgets.
+- Whether the final tarantula should remain based on a supported vanilla living class or use a deeper native entity-class implementation.
+- Native Rust source compilation and API compatibility on the exact target Starling 0.9.0 build.
+- Final model scale, collision-box dimensions, and realistic 1×1-opening passage behavior.
+- Rig topology, full hybrid gait, collision-aware leg adaptation, texture resolution, and performance budgets.
 - Aggression cooldown and calming duration.
 - Arachnophobia/accessibility options and their exact effects.
 
