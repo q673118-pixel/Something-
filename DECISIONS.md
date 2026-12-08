@@ -24,7 +24,7 @@ This file is the source of truth for decisions explicitly agreed for Something. 
 - Supported package format and build toolchain.
 - Whether custom entities, rendering, collision, and AI can be implemented through that exact API.
 - Model scale and collision-box dimensions.
-- Whether legs must visually fold to pass the 1×1 opening, or whether the test concerns the body collision volume.
+- Passage-through behavior: the tarantula should realistically bend and reposition its legs to adapt to a 1×1-block opening; this is the selected prototype target.
 - Rig topology, animation system, texture resolution, and performance budgets.
 - Aggression cooldown and calming duration.
 - Arachnophobia/accessibility options and their exact effects.
