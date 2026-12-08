@@ -17,6 +17,7 @@ This file is the source of truth for decisions explicitly agreed for Something. 
 | Prototype model detail | Medium: anatomically segmented legs and realistic body silhouette, with primary surface details; fine hair/detail density is deferred |
 | Prototype movement surfaces | Ground and ordinary blocks only; wall and ceiling climbing are deferred until ground locomotion and collision tests pass |
 | Control item and menu | Add a textured in-game item; right-click opens a polished cursor-based menu intended to contain at least 10 interesting commands. Command behaviors are not implemented yet; the tarantula remains autonomous for now |
+| Command menu layout | Hybrid: radial command wheel plus a separate tarantula information panel |
 | Prototype control | The tarantula currently moves autonomously under AI; player-follow behavior is also part of the intended control direction, but its exact activation is not yet defined |
 | Mod direction | Realistic creature behavior, with optional arachnophobia/accessibility settings |
 | Calm behavior concept | Natural, slow, exploratory; does not attack while calm |
