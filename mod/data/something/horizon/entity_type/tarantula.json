@@ -1,0 +1,9 @@
+{
+  "template": "minecraft:cat",
+  "attributes": {
+    "minecraft:max_health": 24.0,
+    "minecraft:movement_speed": 0.28
+  },
+  "shadow_radius": 0.32,
+  "shadow_strength": 0.55
+}
