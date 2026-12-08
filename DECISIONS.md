@@ -15,6 +15,7 @@ This file is the source of truth for decisions explicitly agreed for Something. 
 | Locomotion prototype | Hybrid gait: coordinated leg groups during ordinary walking, with individual leg adaptation around obstacles |
 | Prototype model scale | Large: approximately one Minecraft block in leg span; exact body and collision dimensions remain to be measured and tested |
 | Prototype model detail | Medium: anatomically segmented legs and realistic body silhouette, with primary surface details; fine hair/detail density is deferred |
+| Prototype movement surfaces | Ground and ordinary blocks only; wall and ceiling climbing are deferred until ground locomotion and collision tests pass |
 | Mod direction | Realistic creature behavior, with optional arachnophobia/accessibility settings |
 | Calm behavior concept | Natural, slow, exploratory; does not attack while calm |
 | Aggression concept | May become faster, pursue, and attack when aggressive |
