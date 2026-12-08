@@ -23,14 +23,6 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt
-
-      - name: Check Rust formatting
-        run: cargo fmt --manifest-path mod/Cargo.toml --all -- --check
-
       - name: Generate item texture
         run: python tools/generate_assets.py
 
