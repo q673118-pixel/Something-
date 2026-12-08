@@ -1,0 +1,46 @@
+name: Something native mod
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Validate and package .hmod
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+
+      - name: Check Rust formatting
+        run: cargo fmt --manifest-path mod/Cargo.toml --all -- --check
+
+      - name: Generate item texture
+        run: python tools/generate_assets.py
+
+      - name: Validate and package
+        run: python tools/package_hmod.py
+
+      - name: Upload .hmod artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: something-native-hmod
+          path: mod/dist/something-0.1.0.hmod
+          if-no-files-found: error
+          retention-days: 30
