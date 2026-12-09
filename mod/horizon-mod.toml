@@ -1,7 +1,7 @@
 id = "something"
 name = "Something — Tarantula Prototype"
 version = "0.1.0"
-description = "Native Rust tarantula prototype for Starling 0.9.0."
+description = "Native Rust tarantula prototype for Starling 0.9.1."
 authors = ["q673118-pixel"]
 license = "MIT"
 api = "0.2"
