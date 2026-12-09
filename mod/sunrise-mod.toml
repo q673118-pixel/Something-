@@ -1,0 +1,7 @@
+id = "something"
+name = "Something — Tarantula Prototype"
+version = "0.1.1"
+description = "Tarantula items and creative tab for Starling on Sunrise."
+authors = ["q673118-pixel"]
+license = "MIT"
+side = "both"
