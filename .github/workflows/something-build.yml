@@ -1,4 +1,4 @@
-name: Something native mod
+name: Something Sunrise mod
 
 on:
   push:
@@ -12,34 +12,33 @@ permissions:
 
 jobs:
   package:
-    name: Validate and build .hmod
+    name: Build and validate Sunrise .smod
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Install Horizon mod CLI
-        run: cargo install --git https://github.com/arismoko/horizon cargo-horizon-mod --locked
+      - name: Install Sunrise mod tool
+        run: cargo install --git https://github.com/sunrise-org/sunrise cargo-sunrise-mod --locked
 
       - name: Generate item textures
-        run: python tools/generate_assets.py
+        run: python3 tools/generate_assets.py
 
-      - name: Validate and build with Horizon
+      - name: Build Sunrise mod
         working-directory: mod
-        run: cargo horizon-mod build
+        run: cargo sunrise-mod build
 
-      - name: Upload validated .hmod
+      - name: Validate Sunrise mod
+        working-directory: mod
+        run: cargo sunrise-mod check target/sunrise-mod/something.smod
+
+      - name: Upload .smod
         uses: actions/upload-artifact@v4
         with:
-          name: something-native-hmod
-          path: mod/target/horizon-mod/something.hmod
+          name: something-sunrise-smod
+          path: mod/target/sunrise-mod/something.smod
           if-no-files-found: error
           retention-days: 30
