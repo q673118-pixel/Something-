@@ -1,0 +1,8 @@
+{
+  "title": "itemGroup.something",
+  "icon": "something:tarantula_spawn_egg",
+  "items": [
+    "something:tarantula_spawn_egg",
+    "something:tarantula_whistle"
+  ]
+}
