@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   package:
-    name: Validate and package .hmod
+    name: Validate and build .hmod
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -26,22 +26,20 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Install Horizon content validator
+      - name: Install Horizon mod CLI
         run: cargo install --git https://github.com/arismoko/horizon cargo-horizon-mod --locked
 
-      - name: Generate item texture
+      - name: Generate item textures
         run: python tools/generate_assets.py
 
-      - name: Validate and package .hmod
-        run: python tools/package_hmod.py
+      - name: Validate and build with Horizon
+        working-directory: mod
+        run: cargo horizon-mod build
 
-      - name: Validate .hmod with Horizon registry checks
-        run: cargo horizon-mod check mod/dist/something-0.1.0.hmod
-
-      - name: Upload .hmod artifact
+      - name: Upload validated .hmod
         uses: actions/upload-artifact@v4
         with:
           name: something-native-hmod
-          path: mod/dist/something-0.1.0.hmod
+          path: mod/target/horizon-mod/something.hmod
           if-no-files-found: error
           retention-days: 30
