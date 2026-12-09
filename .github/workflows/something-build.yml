@@ -23,11 +23,20 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Horizon content validator
+        run: cargo install --git https://github.com/arismoko/horizon cargo-horizon-mod --locked
+
       - name: Generate item texture
         run: python tools/generate_assets.py
 
-      - name: Validate and package
+      - name: Validate and package .hmod
         run: python tools/package_hmod.py
+
+      - name: Validate .hmod with Horizon registry checks
+        run: cargo horizon-mod check mod/dist/something-0.1.0.hmod
 
       - name: Upload .hmod artifact
         uses: actions/upload-artifact@v4
