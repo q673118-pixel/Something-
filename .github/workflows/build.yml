@@ -22,8 +22,8 @@ jobs:
       - uses: dtolnay/rust-toolchain@master
         with:
           toolchain: 1.99.1
-      - name: Export the exact Starling 0.9.3 mod API
-        run: python3 starling/tools/sdk_api_source.py build "$GITHUB_WORKSPACE/.sunrise/sdk/api"
+      - name: Export the pinned SDK API source
+        run: python3 starling/tools/sdk_api_source.py build "$GITHUB_WORKSPACE/.horizon/sdk/api"
       - name: Seed dependency versions from Starling
         run: cp starling/Cargo.lock Cargo.lock
       - name: Check native crate
