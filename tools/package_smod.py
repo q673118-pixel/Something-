@@ -3,9 +3,9 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "target" / "stevecrawler.smod"
+OUT = ROOT / "target" / "stevecrawler.hmod"
 INCLUDE_ROOTS = ("assets", "data", "src")
-INCLUDE_FILES = ("sunrise-mod.toml", "Cargo.toml")
+INCLUDE_FILES = ("horizon-mod.toml", "Cargo.toml")
 
 def main() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
