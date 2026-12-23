@@ -1,0 +1,40 @@
+name: SteveCrawler test build
+
+on:
+  push:
+    branches: [something]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: starling-client/starling
+          ref: e8f7d1528fd3384287110e52b62f770e0bae0df6
+          path: starling
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.99.1
+      - name: Export the exact Starling 0.9.3 mod API
+        run: python3 starling/tools/sdk_api_source.py build "$GITHUB_WORKSPACE/.sunrise/sdk/api"
+      - name: Seed dependency versions from Starling
+        run: cp starling/Cargo.lock Cargo.lock
+      - name: Check native crate
+        run: cargo check --manifest-path Cargo.toml
+      - name: Check formatting
+        run: cargo fmt --check
+      - name: Package source mod
+        run: python3 tools/package_smod.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SteveCrawler-Starling-0.9.3-source
+          path: target/stevecrawler.smod
+          if-no-files-found: error
+          retention-days: 14
