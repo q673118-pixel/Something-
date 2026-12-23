@@ -34,7 +34,7 @@ jobs:
         run: python3 tools/package_smod.py
       - uses: actions/upload-artifact@v4
         with:
-          name: SteveCrawler-Starling-0.9.3-source
-          path: target/stevecrawler.smod
+          name: SteveCrawler-Starling-0.9.3-hmod-source
+          path: target/stevecrawler.hmod
           if-no-files-found: error
           retention-days: 14
